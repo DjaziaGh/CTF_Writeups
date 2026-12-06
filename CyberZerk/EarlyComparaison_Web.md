@@ -1,22 +1,21 @@
-![alt text](images/image-4.png)
-![alt text](images/image-8.png)
+
+
 
 # Early Comparison — CyberZerk Web CTF
-
+![alt text](images/image-4.png)
 **Category:** Web  
 **Difficulty:** Average    
-**Author:** Perceval  
-**Challenge:** Early Comparison  
+**Author:** Perceval   
 
 ---
 
 ## 1. Challenge Description
 
-We were given access to a manager portal that accepted a PIN through a URL parameter.
+We were given access to a manager portal that accepts a PIN through a URL parameter.
+![alt text](images/image-8.png)
+The objective is to discover a valid PIN and obtain access to the manager area to retrieve the flag.
 
-The objective was to discover a valid PIN and obtain access to the manager area to retrieve the flag.
-
-The wording suggested a possible vulnerability in the way the application compared MD5 hashes. However, during the investigation, I discovered another weakness that allowed us to recover the PIN directly.
+The wording suggests a possible vulnerability in the way the application compared MD5 hashes. However, during the investigation, I discovered another weakness that allowed us to recover the PIN directly.
 
 ## 2. Initial Reconnaissance
 
@@ -31,32 +30,33 @@ Host: comparaison-hative.cyberzerk.fr
 
 The server responded with the application page.
 
-We also identified that the server was running:
+I also identified that the server was running:
 
 ```text
 PHP/8.3.36
 ```
 
-At this point, we knew that the application was processing a PIN supplied through the `pin` parameter.
+At this point, I knew that the application was processing a PIN supplied through the `pin` parameter.
 
 ## 3. Discovering the Exposed Backup File
 
-Instead of immediately attempting to brute-force the PIN through the login form, we inspected the HTML source code returned by the application.
+Instead of immediately attempting to brute-force the PIN through the login form, I inspected the HTML source code returned by the application.
 
-During this inspection, we discovered an HTML comment that disclosed the existence of a backup configuration file:
+During this inspection, I discovered an HTML comment that disclosed the existence of a backup configuration file:
 
 ```text
 config.php.bak
 ```
-![alt text](images/image-6.png)
 
-This was an important discovery because backup files can contain sensitive information that developers did not intend to expose publicly.
 
-We accessed the file directly:
+This is an important discovery because backup files can contain sensitive information that developers did not intend to expose publicly.
+
+I accessed the file directly:
 
 ```text
 https://comparaison-hative.cyberzerk.fr/config.php.bak
 ```
+![alt text](images/image-6.png)
 
 The server returned the contents of the backup configuration file.
 
@@ -66,7 +66,7 @@ Inside it, we discovered the following PHP variable:
 $PIN_HASH = "1a31076f2aeb1e7d69120c9f85c3a8da";
 ```
 
-This was the MD5 hash used to validate the manager PIN.
+This is the MD5 hash used to validate the manager PIN.
 
 I now had the hash without needing to interact with the authentication mechanism repeatedly.
 
@@ -98,7 +98,7 @@ We could therefore perform an offline brute-force attack.
 
 I wrote a Python script using the `hashlib` library to calculate the MD5 hash of every possible six-digit PIN and compare it with the hash extracted from the backup file.
 
-Our script:
+The script:
 
 ```python
 import hashlib
@@ -131,7 +131,7 @@ The script successfully recovered the PIN:
 [+] PIN found: 496135
 ```
 
-I have successfully recovered the manager PIN without performing an online brute-force attack.
+
 
 ## 6. Authentication
 
@@ -160,10 +160,6 @@ This allowed us to locate a sensitive file that should never have been publicly 
 The file `config.php.bak` was accessible directly through HTTP.
 
 It contained a sensitive authentication value:
-
-```php
-$PIN_HASH = "1a31076f2aeb1e7d69120c9f85c3a8da";
-```
 
 Backup files should never be stored in publicly accessible web directories.
 
@@ -196,8 +192,6 @@ To prevent these vulnerabilities:
 
 The Early Comparison challenge demonstrated how a seemingly simple information disclosure vulnerability can compromise an authentication mechanism.
 
-Although the challenge description hinted at a potentially unsafe MD5 comparison, our investigation revealed a more direct attack path: an exposed backup configuration file containing the MD5 hash of the administrator PIN.
 
-By retrieving the backup file and performing an offline brute-force attack against the six-digit PIN space, we recovered the valid PIN `496135` and used it to access the manager portal.
 
 **Key takeaway:** Sensitive authentication information must never be exposed through publicly accessible backup files. Even when credentials are hashed, weak hashing algorithms combined with low-entropy secrets can make offline brute-force attacks successful.

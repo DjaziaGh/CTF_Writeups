@@ -1,6 +1,6 @@
 
-# Tricatel – JWT Authentication Bypass
-
+# Space manager - Web CTF Challenge
+![alt text](images/image-12.png)
 ## 1. Challenge Overview
 
 **Objective:** Gain administrator access to Tricatel's manager area and retrieve the confidential CODIR bonus table.
@@ -10,7 +10,7 @@
 The challenge provides an employee account with restricted privileges. The manager area is protected by a JSON Web Token (JWT), and the objective is to exploit an improper token verification mechanism to escalate privileges.
 
 ## 2. Reconnaissance and Analysis
-
+![alt text](images/image-13.png)
 After authenticating with the provided employee account, I inspected the application's session cookies and identified a JWT named `session`.
 
 A JWT consists of three components:
@@ -73,7 +73,7 @@ This allowed access to the restricted manager functionality.
 
 The final objective was to access the CODIR bonus table, which was restricted to administrators.
 
-[Insert the manager endpoint, screenshot of the retrieved table, and flag here.]
+![alt text](images/image-14.png)
 
 ## 7. Root Cause and Mitigation
 

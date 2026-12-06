@@ -1,33 +1,31 @@
-![alt text](images/image-9.png)
+
 
 # Restructuring
-
+![alt text](images/image-9.png)
 **Category:** Web  
-**Vulnerability:** Server-Side Request Forgery (SSRF)  
-**Platform:** CyberZerk  
+**Difficulty:** Hard  
 
 
----
 
 ## 1. Challenge Description
 
-The application provided a Report Preview Generator that allowed users to submit a URL and retrieve its content.
+The application provided a Report Preview Generator that allows users to submit a URL and retrieve its content.
 
 ![alt text](images/image-10.png)
 
-The objective was to exploit this functionality to access an internal HR resource named `internal.php`, which was not supposed to be accessible from outside the application's internal network.
+The objective is to exploit this functionality to access an internal HR resource named `internal.php`, which is not supposed to be accessible from outside the application's internal network.
 
-The expression "Make the waiter speak for you" was an important hint: instead of accessing the internal resource directly, we needed to make the application server perform the request on our behalf.
+The expression "Make the waiter speak for you" is an important hint: instead of accessing the internal resource directly, I needed to make the application server perform the request on our behalf.
 
-This suggested a Server-Side Request Forgery (SSRF) vulnerability.
+This suggests a **Server-Side Request Forgery (SSRF) vulnerability**.
 
 ## 2. Understanding the Vulnerability
 
 Server-Side Request Forgery (SSRF) occurs when an application fetches a URL supplied by a user without properly validating or restricting the destination.
 
-In this case, the Report Preview Generator acted as an HTTP client.
+In this case, the Report Preview Generator acts as an HTTP client.
 
-The normal request flow was:
+The normal request flow is:
 
 1. The user submits a URL.
 2. The application server receives the URL.
@@ -41,7 +39,7 @@ Therefore, if we could manipulate the URL, we could potentially make the applica
 
 ## 3. Initial Reconnaissance
 
-I started by exploring the Report Preview Generator and understanding how it processed submitted URLs.
+I started by exploring the Report Preview Generator and understanding how it processes submitted URLs.
 
 I tested different types of URLs to observe the application's behavior.
 
@@ -69,7 +67,7 @@ http://localhost/
 http://127.0.0.1/
 ```
 
-This indicated that the application probably used a basic blacklist to prevent requests to the local machine.
+This indicats that the application probably uses a basic blacklist to prevent requests to the local machine.
 
 However, blocking only the literal strings `localhost` and `127.0.0.1` is insufficient.
 
@@ -77,19 +75,19 @@ The IPv4 loopback network is not limited to the single address `127.0.0.1`.
 
 Other addresses in the `127.0.0.0/8` range also refer to loopback interfaces.
 
-This gave us a potential way to bypass the application's filtering mechanism.
+This gave me a potential way to bypass the application's filtering mechanism.
 
 ## 5. Bypassing the Localhost Restriction
 
-Instead of using the blocked address `127.0.0.1`, we identified an alternative loopback address:
+Instead of using the blocked address `127.0.0.1`,  I identified an alternative loopback address:
 
 ```text
 127.0.0.2
 ```
 
-Unlike the explicitly blocked values, this address was not part of the literal blacklist we had identified.
+Unlike the explicitly blocked values, this address is not part of the literal blacklist we had identified.
 
-The important distinction was:
+The important distinction is:
 
 | Address | Meaning |
 |---|---|
@@ -121,33 +119,13 @@ The URL contained three important elements:
 
 The intended request flow was:
 
-```text
-Attacker
-   |
-   | Submit crafted URL
-   v
-Report Preview Generator
-   |
-   | HTTP request to 127.0.0.2:8080
-   v
-Internal Application Service
-   |
-   | Request /internal.php
-   v
-Internal HR Vault
-   |
-   | Return internal content
-   v
-Report Preview Generator
-   |
-   | Display fetched response
-   v
-Attacker
-```
-
-The key idea was that the request originated from the application server, not from our external machine.
+The key idea is that the request originated from the application server, not from our external machine.
 
 This allowed the application to act as a proxy to an internal resource.
+
+![alt text](images/image-11.png)
+
+**Flag**: CyberZerk{SSRF_V3rs_L3_C0ffr3_Intrn3}
 
 ## 7. Vulnerability Analysis
 
@@ -186,10 +164,6 @@ To prevent SSRF vulnerabilities, developers should implement the following prote
 ## 9. Conclusion
 
 This challenge demonstrated a classic Server-Side Request Forgery vulnerability.
-
-The Report Preview Generator allowed users to make the application server retrieve arbitrary URLs. By investigating its URL filtering mechanism, we identified that common localhost representations were blocked.
-
-We then identified an alternative loopback address, `127.0.0.2`, as a potential way to bypass the literal blacklist and reach the internal HR service.
 
 The central lesson is that filtering a few known localhost strings is not sufficient protection against SSRF. Applications must validate the actual destination IP address and enforce network-level restrictions.
 

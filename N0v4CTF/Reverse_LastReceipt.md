@@ -237,9 +237,11 @@ This indicates the end of the chain.
 
 Before processing the ticket character, the program verifies each record using XOR:
 
-\\[ a \oplus b \oplus c \oplus 0x5A = d \\]
+```
+a XOR b XOR c XOR 0x5A = d
+```
 
-Here, \\(\oplus\\) represents bitwise XOR.
+Here, `XOR` represents bitwise XOR.
 
 This check ensures that the record's contents satisfy the expected relationship.
 
@@ -251,7 +253,9 @@ The program also maintains a bitset to track previously visited records.
 
 For each subsequent record, it calculates:
 
-\\[ mask = 1 \ll index \\]
+```
+mask = 1 << index
+```
 
 It then checks whether that bit has already been set.
 
@@ -281,12 +285,14 @@ The program does not process the input characters sequentially.
 
 Instead, it uses a permutation:
 
-\\[ j_i = (3 + 5i) \bmod 24 \\]
+```
+j_i = (3 + 5i) mod 24
+```
 
 Where:
 
-- \\(i\\) is the current iteration.
-- \\(j_i\\) is the position of the input character being processed.
+- `i` is the current iteration.
+- `j_i` is the position of the input character being processed.
 
 Because 5 and 24 are coprime, this sequence visits all 24 positions exactly once.
 
@@ -298,19 +304,25 @@ The algorithm uses two changing values.
 
 The first is the rolling constant:
 
-\\[ R_i = (0xA7 + 0x0D \times i) \bmod 256 \\]
+```
+R_i = (0xA7 + 0x0D * i) mod 256
+```
 
 The second is the evolving seed.
 
 It starts at:
 
-\\[ S_0 = 0x6D \\]
+```
+S_0 = 0x6D
+```
 
 After processing each record, the seed is updated using:
 
-\\[ S\_{i+1} = \left( ROL_8(c_i \oplus S_i,1) +i+0x3D \right)\bmod 256 \\]
+```
+S_{i+1} = (ROL_8(c_i XOR S_i, 1) + i + 0x3D) mod 256
+```
 
-Here, \\(ROL_8\\) means an 8-bit rotate-left operation.
+Here, `ROL_8` means an 8-bit rotate-left operation.
 
 These changing values ensure that the same character would not necessarily produce the same result at different positions.
 
@@ -318,29 +330,41 @@ These changing values ensure that the same character would not necessarily produ
 
 The verifier effectively checks:
 
-\\[ ROL_8((input[j_i]\oplus S_i)+b_i,r_i) \oplus(c_i\oplus R_i)=0 \\]
+```
+ROL_8((input[j_i] XOR S_i) + b_i, r_i) XOR (c_i XOR R_i) = 0
+```
 
 Where:
 
-\\[ r_i=(i\bmod 7)+1 \\]
+```
+r_i = (i mod 7) + 1
+```
 
 Since the final result must be zero, we can reverse the operations.
 
 First, isolate the rotated value:
 
-\\[ ROL_8((input[j_i]\oplus S_i)+b_i,r_i) = c_i\oplus R_i \\]
+```
+ROL_8((input[j_i] XOR S_i) + b_i, r_i) = c_i XOR R_i
+```
 
 Apply rotate-right:
 
-\\[ (input[j_i]\oplus S_i)+b_i = ROR_8(c_i\oplus R_i,r_i) \\]
+```
+(input[j_i] XOR S_i) + b_i = ROR_8(c_i XOR R_i, r_i)
+```
 
-Subtract \\(b_i\\):
+Subtract `b_i`:
 
-\\[ input[j_i]\oplus S_i = ROR_8(c_i\oplus R_i,r_i)-b_i \\]
+```
+input[j_i] XOR S_i = ROR_8(c_i XOR R_i, r_i) - b_i
+```
 
 Finally, XOR with the seed:
 
-\\[ \boxed{ input[j_i] = \left( ROR_8(c_i\oplus R_i,r_i)-b_i \right)\oplus S_i } \\]
+```
+input[j_i] = (ROR_8(c_i XOR R_i, r_i) - b_i) XOR S_i
+```
 
 All arithmetic is performed modulo 256.
 
@@ -368,7 +392,9 @@ The output was:
 
 The table contains:
 
-\\[ 24 \times 4 = 96 \text{ bytes} \\]
+```
+24 * 4 = 96 bytes
+```
 
 Each group of four bytes represents one record.
 

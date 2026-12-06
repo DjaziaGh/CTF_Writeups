@@ -1,7 +1,7 @@
 
 
 
-# Caught Strikes — USB Keyboard Forensics
+# Caught Strikes — CTF Forensics
 
 **Category:** Digital Forensics  
 **Difficulty:** Average  
@@ -95,17 +95,13 @@ Therefore, we need a script that:
 
 ## 4. Developing the Python Decoder
 
-Instead of manually translating every hexadecimal value, we created a Python script named `decode.py` to automate the reconstruction of the keystrokes.
+Instead of manually translating every hexadecimal value, I created a Python script named `decode.py` to automate the reconstruction of the keystrokes.
 
 The script uses the `subprocess` module to execute `tshark`, extract USB HID reports from the PCAP file, and decode the captured keycodes using a predefined keyboard mapping.
 
 ### 4.1. Creating and implementing the script
 
-We created the Python file using Nano:
 
-```bash
-nano decode.py
-```
 
 The following is the complete script:
 
@@ -205,7 +201,7 @@ For each report, the script removes unnecessary separators and converts the hexa
 
 ## 5. Running the Decoder
 
-After saving the script, we executed it using Python 3:
+After saving the script, we executed it:
 
 ```bash
 python3 decode.py
