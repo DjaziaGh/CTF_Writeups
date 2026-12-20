@@ -4,7 +4,7 @@
 
 # CTF Writeups
 
-Hi, I'm a cybersecurity student who loves CTFs! This repository is my collection of writeups on challenges from the CTF competitions I've participated in.
+Hi there! 👋 I'm a cybersecurity student passionate about Capture The Flag (CTF) competitions. This repository serves as an archive of my writeups, exploit scripts, and methodologies for challenges I've solved across various CTFs.
 
 Each writeup walks through the challenge overview, reconnaissance, vulnerability identification, exploitation, and mitigation.
 
