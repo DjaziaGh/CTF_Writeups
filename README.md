@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="banner.svg" alt="Decorative banner" width="100%">
+</p>
+
 # CTF Writeups
 
 Hi, I'm a cybersecurity student who loves CTFs! This repository is my collection of writeups on challenges from the CTF competitions I've participated in.
