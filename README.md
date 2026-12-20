@@ -13,7 +13,7 @@ Each writeup walks through the challenge overview, reconnaissance, vulnerability
 ### [CyberZerk](CyberZerk/)
 
 - [Espace Manager Challenge](<CyberZerk/Web - Espace Manager Challenge>) — **Web** 
-### [NovaCTF](N0v4CTF/)
+### [N0v4CTF](N0v4CTF/)
 
 - [Roman](N0v4CTF/CRYPTO_Roman.md) — **Crypto**
 - [Beyond the Surface](N0v4CTF/DFIR_BeyondTheSurface.md) — **DFIR** 
