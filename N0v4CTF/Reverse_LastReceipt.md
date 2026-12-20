@@ -286,13 +286,13 @@ The program does not process the input characters sequentially.
 Instead, it uses a permutation:
 
 ```
-j_i = (3 + 5i) mod 24
+j = (3 + 5 * i) % 24
 ```
 
 Where:
 
 - `i` is the current iteration.
-- `j_i` is the position of the input character being processed.
+- `j` is the position of the input character being processed.
 
 Because 5 and 24 are coprime, this sequence visits all 24 positions exactly once.
 
@@ -305,7 +305,7 @@ The algorithm uses two changing values.
 The first is the rolling constant:
 
 ```
-R_i = (0xA7 + 0x0D * i) mod 256
+R = (0xA7 + 0x0D * i) % 256
 ```
 
 The second is the evolving seed.
@@ -313,16 +313,16 @@ The second is the evolving seed.
 It starts at:
 
 ```
-S_0 = 0x6D
+S = 0x6D
 ```
 
 After processing each record, the seed is updated using:
 
 ```
-S_{i+1} = (ROL_8(c_i XOR S_i, 1) + i + 0x3D) mod 256
+S_next = (ROL8(c XOR S, 1) + i + 0x3D) % 256
 ```
 
-Here, `ROL_8` means an 8-bit rotate-left operation.
+Here, `ROL8` means an 8-bit rotate-left operation.
 
 These changing values ensure that the same character would not necessarily produce the same result at different positions.
 
@@ -331,13 +331,13 @@ These changing values ensure that the same character would not necessarily produ
 The verifier effectively checks:
 
 ```
-ROL_8((input[j_i] XOR S_i) + b_i, r_i) XOR (c_i XOR R_i) = 0
+ROL8((input[j] XOR S) + b, r) XOR (c XOR R) = 0
 ```
 
 Where:
 
 ```
-r_i = (i mod 7) + 1
+r = (i % 7) + 1
 ```
 
 Since the final result must be zero, we can reverse the operations.
@@ -345,25 +345,25 @@ Since the final result must be zero, we can reverse the operations.
 First, isolate the rotated value:
 
 ```
-ROL_8((input[j_i] XOR S_i) + b_i, r_i) = c_i XOR R_i
+ROL8((input[j] XOR S) + b, r) = c XOR R
 ```
 
 Apply rotate-right:
 
 ```
-(input[j_i] XOR S_i) + b_i = ROR_8(c_i XOR R_i, r_i)
+(input[j] XOR S) + b = ROR8(c XOR R, r)
 ```
 
-Subtract `b_i`:
+Subtract `b`:
 
 ```
-input[j_i] XOR S_i = ROR_8(c_i XOR R_i, r_i) - b_i
+input[j] XOR S = ROR8(c XOR R, r) - b
 ```
 
 Finally, XOR with the seed:
 
 ```
-input[j_i] = (ROR_8(c_i XOR R_i, r_i) - b_i) XOR S_i
+input[j] = (ROR8(c XOR R, r) - b) XOR S
 ```
 
 All arithmetic is performed modulo 256.
@@ -393,7 +393,7 @@ The output was:
 The table contains:
 
 ```
-24 * 4 = 96 bytes
+24 records × 4 bytes = 96 bytes
 ```
 
 Each group of four bytes represents one record.
