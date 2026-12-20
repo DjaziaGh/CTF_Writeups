@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="banner.svg" alt="Decorative banner" width="100%">
+  <img src="banner.jpg" alt="Matrix-style green code banner" width="100%">
 </p>
 
 # CTF Writeups
