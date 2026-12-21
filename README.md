@@ -12,17 +12,21 @@ Each writeup walks through the challenge overview, reconnaissance, vulnerability
 
 ### [CyberZerk](CyberZerk/)
 
-- [Espace Manager Challenge](<CyberZerk/Web - Espace Manager Challenge>) — **Web** 
-### [N0v4CTF](N0v4CTF/)
+- [Space Manager](CyberZerk/Space_Manager_Web.md) — **Web**
+- [Early Comparison](CyberZerk/EarlyComparaison_Web.md) — **Web**
+- [Restructuring](CyberZerk/Restructuring_Web.md) — **Web**
+- [Caught Strikes](CyberZerk/CaughtStrikes_Forensics.md) — **Forensics**
+
+### [NovaCTF](N0v4CTF/)
 
 - [Roman](N0v4CTF/CRYPTO_Roman.md) — **Crypto**
-- [Beyond the Surface](N0v4CTF/DFIR_BeyondTheSurface.md) — **DFIR** 
-- [eazy eazy eazy men](<N0v4CTF/PWN_eazy eazy eazy men.md>) — **PWN**.
-- [Last Receipt](N0v4CTF/Reverse_LastReceipt.md) — **Reverse Engineering**.
-- [Command](N0v4CTF/Web_Command.md) — **Web** 
+- [Beyond the Surface](N0v4CTF/DFIR_BeyondTheSurface.md) — **DFIR**
+- [eazy eazy eazy men](<N0v4CTF/PWN_eazy eazy eazy men.md>) — **PWN**
+- [Last Receipt](N0v4CTF/Reverse_LastReceipt.md) — **Reverse Engineering**
+- [Command](N0v4CTF/Web_Command.md) — **Web**
 
 ### [YesSheHacks](YesSheHacks/)
 
-- [Offcut](YesSheHacks/FieldPlay) — **Web** 
+- [Offcut](YesSheHacks/FieldPlay.md) — **Web**
 
 
